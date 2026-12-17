@@ -1,0 +1,40 @@
+{
+  "report": "handover.md",
+  "sha256": "f0e1c5e40153a182bbf51d26d5d1e9fd850446f51d9691e4b66365d6923f07ba",
+  "report_bytes": 3514,
+  "rounds": 31,
+  "cryptography": "50.0.2",
+  "openssl": "OpenSSL 4.0.3 29 Sep 2026",
+  "results": [
+    {
+      "policy": "legacy",
+      "signature_bytes": 384,
+      "envelope_bytes": 706,
+      "sign_ms": 0.5523,
+      "verify_ms": 0.0541,
+      "verified": true
+    },
+    {
+      "policy": "dual",
+      "signature_bytes": 3693,
+      "envelope_bytes": 5210,
+      "sign_ms": 1.0733,
+      "verify_ms": 0.2664,
+      "verified": true
+    },
+    {
+      "policy": "pqc",
+      "signature_bytes": 3309,
+      "envelope_bytes": 4583,
+      "sign_ms": 0.463,
+      "verify_ms": 0.1607,
+      "verified": true
+    }
+  ],
+  "checks": {
+    "tamper_rejected": true,
+    "strip_rejected": true,
+    "wrong_key_rejected": true,
+    "legacy_compatible": true
+  }
+}

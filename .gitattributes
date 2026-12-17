@@ -1,0 +1,12 @@
+* text=auto
+*.py text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.jsonl text eol=lf
+*.sqlite binary
+*.pdf binary
+*.png binary
+output/handover.md -text
+output/signatures/** -text
+output/bridge/** -text

@@ -1,0 +1,30 @@
+title: MFA Reset Followed by External VPN Login (R04)
+id: 7a6e8d10-1b2c-4f3a-9d11-202611180004
+status: test
+description: Detects an unapproved IAM MFA reset followed within 30 minutes by a successful VPN login from the same account and IP address.
+author: Shiftlog SOC Portfolio
+date: 2026-11-18
+references:
+    - https://attack.mitre.org/techniques/T1556/
+    - https://attack.mitre.org/techniques/T1133/
+tags:
+    - attack.credential_access
+    - attack.defense_evasion
+    - attack.t1556
+    - attack.initial_access
+    - attack.t1133
+logsource:
+    category: authentication
+    product: iam_vpn
+detection:
+    selection_reset:
+        source: IAM
+        action: mfa_reset
+    selection_vpn:
+        source: VPN
+        action: login_ok
+    timeframe: 30m
+    condition: selection_reset followed by selection_vpn on same user, ip without approved reset ticket
+falsepositives:
+    - Emergency helpdesk MFA re-enrollment where approval ticket was logged retroactively
+level: high

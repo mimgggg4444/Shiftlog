@@ -1,0 +1,36 @@
+title: Webshell Access or Remote Command Execution Attempt Returning HTTP 200 (W03)
+id: 7a6e8d10-1b2c-4f3a-9d11-202611180006
+status: test
+description: Detects access to executable scripts under upload directories or command execution query parameters returning HTTP 200 OK.
+author: Shiftlog SOC Portfolio
+date: 2026-11-18
+references:
+    - https://attack.mitre.org/techniques/T1505/003/
+tags:
+    - attack.persistence
+    - attack.t1505.003
+    - attack.execution
+    - attack.t1059
+logsource:
+    category: webserver
+    product: nginx_waf
+detection:
+    selection_upload_exec:
+        path|startswith: '/uploads/'
+        path|endswith:
+            - '.jsp'
+            - '.php'
+            - '.aspx'
+    selection_cmd_param:
+        decoded_uri|contains:
+            - 'cmd='
+            - 'exec='
+            - 'whoami'
+    filter_blocked:
+        status:
+            - 403
+            - 404
+    condition: (selection_upload_exec or selection_cmd_param) and not filter_blocked
+falsepositives:
+    - Authorized internal penetration test during scheduled change window
+level: critical

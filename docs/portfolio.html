@@ -1,0 +1,165 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<title>Shiftlog | 보안관제 분석 및 양자내성 전자서명 전환</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#142441;background:#dce3eb;font:15px/1.72 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+section{margin:0 auto;width:210mm;height:296.85mm;break-after:page;background:white;position:relative;padding:46px 55px 60px}
+section:last-child{break-after:auto}
+footer,.top,.row,.ratio,.stats,.step,.times{display:flex;align-items:center;justify-content:space-between}
+footer,.top,.en,.series,.stat label,.times time,.key,.tag{font:650 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.09em}
+.top{color:#536680;padding-bottom:16px;border-bottom:1px solid #dde4ee;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:9px;font:bold 20px "Segoe UI";letter-spacing:-.6px;color:#112344}
+.brand:before{content:"";width:19px;height:19px;display:inline-block;transform:rotate(30deg) skew(-14deg);border-radius:3px;background:linear-gradient(#16b8ac 48%,white 48% 56%,#2661da 56% 74%,white 74% 81%,#2661da 81%);margin-right:3px}
+footer{position:absolute;bottom:32px;left:55px;right:55px;border-top:1px solid #dde4ee;padding-top:12px;color:#677791;font-size:11px}
+h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.055em;line-height:1.32}
+h1{font-size:45px;font-weight:800;line-height:1.2}h2{font-size:32px;font-weight:780;margin:9px 0 12px}h3{font-size:18px;margin:25px 0 11px}
+p{color:#435573}b{color:#132342}strong{color:#1855cb}a{color:#2259bd;text-underline-offset:3px}
+.en{color:#2463db;font-size:12px;letter-spacing:.14em}.lead{font-size:16px;line-height:1.75}.muted,.foot{color:#5c6c87;font-size:12.5px;line-height:1.72}.foot{margin-top:10px}
+.splash{margin:-46px -55px 0;background:#101e36;padding:38px 55px 76px;color:white}.splash .top{margin:0 0 29px;color:#a9bddf;border-color:#334563}.splash .brand{color:white}.splash .en,.splash em{color:#57decc;font-style:normal}.splash h1{margin:9px 0 13px}.splash p{color:#d4dded;font-size:15.5px;line-height:1.7}
+.hero{width:100%;display:block;margin:-48px 0 21px;box-shadow:0 10px 26px #25334f22;border-radius:10px;border:1px solid #3e557822}
+.stats{align-items:flex-start;padding:4px 0 6px}.stat{flex:1;padding:0 17px;border-left:1px solid #dce5f0}.stat:first-child{padding-left:0;border:0}.stat:last-child{padding-right:0}
+.stat strong{font:bold 28px/1.25 "Segoe UI";letter-spacing:-.04em;color:#112c58;display:block}.stat label{color:#576884;letter-spacing:-.02em;font-family:inherit;font-size:13px}
+.panel{padding:17px 19px;background:#f1f5fb;border-radius:11px;color:#3e5477;font-size:14px;line-height:1.7}.panel b{display:block;margin-bottom:4px;font-size:15px}.blue{background:#eaf2ff}.warm{background:#fff5e4;color:#805222}.warm b{color:#8d5300}.dark{background:#142542;color:#ceddf6}.dark b{color:#63dfce}.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}.note{margin-top:17px}
+.tag{display:inline-block;color:#166d60;background:#e1f7f2;border-radius:5px;padding:4px 9px;letter-spacing:0;margin-right:6px}.p1{color:#bb3444;background:#ffe9e9}
+table{border-collapse:collapse;text-align:left;width:100%;font-size:14px;line-height:1.62;color:#354968;font-variant-numeric:tabular-nums}
+th{background:#edf2fa;color:#425677;font-size:13px}td,th{padding:10px 11px;border-bottom:1px solid #e1e7f0}
+.compact td,.compact th{padding:8px 10px}.numeric td:not(:first-child),.numeric th:not(:first-child){text-align:right}
+.mono,code,pre{font:13px/1.6 Consolas,"Noto Sans KR",monospace;letter-spacing:0}pre{margin:0 0 8px;background:#132641;color:#d9eaff;border-radius:9px;padding:15px 19px;white-space:pre-wrap;overflow-wrap:anywhere}pre b{color:#69e1ce}code{background:#eff3f8;padding:2px 5px;color:#284675;border-radius:4px}
+.times{justify-content:start;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid #e1e8f1}
+.times time{flex:0 0 82px;font-size:17px;color:#204ca2;letter-spacing:0}.times time small{display:block;font-size:12px;color:#647696;margin-top:2px}.times p{font-size:14px}.times b{font-size:15px}
+.step{justify-content:start;gap:16px;margin:12px 0;font-size:14px}.step .key{min-width:32px;color:#205ad1;font-size:16px}.line{height:9px;border-radius:4px;background:#e4ebf4;flex:1;overflow:hidden}.line i{display:block;height:100%;border-radius:4px;background:#3d6ce1}.ratio{gap:16px;margin-top:10px;font-weight:600}.ratio label{width:95px;font-size:14px}.ratio b{font:bold 17px "Segoe UI"}
+.flow{display:flex;gap:7px;align-items:center;margin-top:20px;color:#687e9f;font-size:17px}.flow div{flex:1;padding:13px 8px;border:1px solid #dae3f2;border-radius:10px;background:#f6f9fd;color:#465b78;font-size:12px;text-align:center}.flow b{display:block;font-size:14px}
+.ref{font-size:12.5px;line-height:1.8;color:#576b87}.ref a{margin-right:5px}.bar{border-left:3px solid #1bb6a9;padding-left:16px;margin-top:21px}
+section:not(:first-child) h3{margin:19px 0 9px}
+section:not(:first-child) .top{margin-bottom:19px}
+section:not(:first-child) .note{margin-top:14px}
+section:not(:first-child) .panel{padding:14px 17px;line-height:1.63}
+.times{padding:11px 0}.step{margin:9px 0}
+section.pqc .flow{margin-top:14px}
+section.pqc .ratio{margin-top:6px}
+section.pqc .panel{font-size:13.6px;padding:12px 16px}
+section.pqc .foot{margin-top:7px}
+section.pqc td,section.pqc th{padding:8px 10px}
+section.socops .panel{font-size:13.4px;padding:12px 15px;line-height:1.58}
+section.socops td,section.socops th{padding:7px 9px;font-size:13px}
+section.socops .foot{margin-top:7px}
+.splash{padding-top:46px}.splash .top{margin-bottom:38px}.splash h1{margin:14px 0 19px}.bar{margin-top:29px}
+@media screen{section{margin:14px auto;box-shadow:0 4px 18px #041f4522}nav{width:210mm;margin:14px auto;background:white;padding:16px 20px;border-radius:9px}input,button{font:inherit;padding:6px 11px;border:1px solid #c7d1df;border-radius:6px}button{background:#245cdc;color:white;cursor:pointer}}
+@media print{nav{display:none}}
+</style></head><body>
+<section>
+<div class="splash"><div class="top"><div class="brand">Shiftlog</div><span id="candidate" style="letter-spacing:.025em;font-family:'Noto Sans KR','Malgun Gothic',sans-serif">보안관제 포트폴리오</span></div>
+<div class="en">SOC ANALYST &nbsp; + &nbsp; CRYPTOGRAPHY</div>
+<h1>수상한 로그인에서<br><em>검증 가능한 인수인계까지</em></h1>
+<p>가상 기업의 일일 로그에서 계정 오용 징후를 찾고, 작업 승인서와 대조해 대응 우선순위를 정했다. 교대 보고서를 기존 RSA 서명에서 양자내성 서명으로 이관하고 원문 보존을 검증했다.</p></div>
+<img src="console.png" class="hero" alt="직접 실행한 Shiftlog 관제 대시보드">
+<div class="stats"><div class="stat"><strong>1,200</strong><label>합성 이벤트</label></div><div class="stat"><strong>18 → 13</strong><label>승인 대조 전후 경보</label></div><div class="stat"><strong>6종</strong><label>Sigma · MITRE 규칙</label></div><div class="stat"><strong>49 / 49</strong><label>자동 테스트 통과</label></div></div>
+<div class="bar"><b>구현 범위</b> &nbsp;Python 상관분석 · WAF 웹 공격 트리아지 · Sigma/SPL/KQL · SOP/IoC · 양자내성 서명 이관<p class="foot" style="margin-top:3px">AI 개발 지원을 활용한 실습 프로젝트다. 관제·WAF 로그와 승인 내역은 합성했고 암호 연산은 실제 라이브러리로 실행했다.</p></div>
+<footer><span>SHIFTLOG &nbsp; / &nbsp; PROJECT OVERVIEW</span><span>01 &nbsp; / &nbsp; 06</span></footer></section>
+<section>
+<div class="top"><div class="brand">Shiftlog</div>01 &nbsp; / &nbsp; INCIDENT TRIAGE</div>
+<div class="en">CASE 01 &nbsp; · &nbsp; 2026. 11. 18 &nbsp; / &nbsp; KST</div>
+<h2>승인 시간 안에 작업한 계정이 달랐다</h2>
+<p class="lead"><span class="tag p1">P1</span> <b>2차 분석 요청 권고</b> &nbsp; min.choi의 MFA 초기화와 VPN 접속, 관리자 역할 부여를 하나의 조사 건으로 묶었다. 승인이 어느 작업까지 유효한지부터 확인했다.</p>
+<h3>01 &nbsp; | &nbsp; 서로 다른 시스템의 로그 연결</h3>
+<div class="times"><time>09:04:12<small>E0027 · E0815</small></time><div><b>Windows &nbsp;·&nbsp; 사내 파일 서버 접속</b><p>10.21.4.28에서 09:04와 13:05에 로그인했다. 내부 접속 이력은 비교 자료로만 사용했다.</p></div></div>
+<div class="times"><time>17:34:06<small>E1159</small></time><div><b>IAM &nbsp;·&nbsp; 다중 인증 수단 초기화</b><p>203.0.113.87에서 min.choi의 인증 수단이 초기화됐다. 해당 작업의 승인 내역은 없다.</p></div></div>
+<div class="times"><time>17:42:18<small>E1170</small></time><div><b>VPN &nbsp;·&nbsp; 8분 12초 후 접속 성공</b><p>초기화와 동일한 계정 및 IP가 관측됐다. R04가 P1 경보를 생성했다.</p></div></div>
+<div class="times"><time>17:46:52<small>E1176</small></time><div><b>IAM &nbsp;·&nbsp; 클라우드 관리자 역할 부여</b><p>같은 IP에서 svc.sync가 min.choi에 역할을 부여했다. R03 경보의 승인 조건을 대조했다.</p></div></div>
+<h3>02 &nbsp; | &nbsp; 변경 승인서 CHG-1817 대조</h3>
+<table class="compact"><tr><th>구분</th><th>대상</th><th>시각</th><th>작업자</th><th>결과</th></tr>
+<tr><td>승인 범위</td><td>min.choi</td><td>17:40 – 17:55</td><td>admin.02</td><td>권한 부여</td></tr>
+<tr><td>관측 기록</td><td>min.choi</td><td>17:46:52</td><td><b>svc.sync</b></td><td><strong>작업자 불일치</strong></td></tr></table>
+<div class="two note"><div class="panel"><b>위험 가설</b>계정 오용 뒤 관리자 역할을 얻었을 수 있다. 같은 IP만으로 동일 행위자나 세션을 확정할 수 없다.</div><div class="panel"><b>정상 가설과 확인할 자료</b>승인 담당자가 자동화에 위임했을 수 있다. 작업 스케줄과 위임 기록, 접속 기기를 확인한다.</div></div>
+<div class="panel dark note"><b>18:00 교대 인계문 &nbsp; / &nbsp; 다음 보고 18:15 예정</b>IAM·VPN 원문과 승인 대장 버전을 보존하고 당직 분석자에게 즉시 전파한다. 본인 확인과 운영팀의 위임 근거를 요청한다. 비인가로 확인되면 영향 검토와 승인 후 세션 종료 및 추가 권한 회수를 요청한다. 데이터 접근·반출 여부는 미확인이다.</div>
+<footer><span>근거 &nbsp; output/handover.md &nbsp; · &nbsp; shiftlog/queries.sql ① ②</span><span>02 &nbsp; / &nbsp; 06</span></footer></section>
+<section>
+<div class="top"><div class="brand">Shiftlog</div>02 &nbsp; / &nbsp; DETECTION ENGINEERING</div>
+<div class="en">PYTHON &nbsp; / &nbsp; SQLITE &nbsp; / &nbsp; RULE EVALUATION</div>
+<h2>승인 대조로 검토 대상 5건을 줄였다</h2>
+<p class="lead">단일 계정이나 IP 전체를 허용하면 승인 범위를 벗어난 작업도 제외될 수 있다. 변경 대상과 작업자, 호스트, 행위, IP, 유효 기간을 모두 확인해 일치하는 경보만 검토 목록에서 분리했다.</p>
+<h3>01 &nbsp; | &nbsp; 탐지 기준과 예외 조건</h3>
+<table class="compact"><tr><th>규칙</th><th>조건</th><th>오판 방지 기준</th><th>전 → 후</th></tr>
+<tr><td><b>R01</b></td><td>10분 내 5회 이상 실패 후 성공</td><td>계정·IP·호스트 일치, 성공 후 초기화</td><td>5 → 5</td></tr>
+<tr><td><b>R02</b></td><td>5분 내 한 IP에서 6개 이상 계정 실패</td><td>고유 계정 수 집계, 15분간 중복 억제</td><td>3 → 3</td></tr>
+<tr><td><b>R03</b></td><td>관리자 역할 부여</td><td>실제 부여 시점의 변경 승인 대조</td><td>6 → 3</td></tr>
+<tr><td><b>R04</b></td><td>MFA 초기화 뒤 30분 내 VPN 성공</td><td>계정·IP 일치, 초기화 시점 승인 대조</td><td>4 → 2</td></tr></table>
+<h3>02 &nbsp; | &nbsp; 사후 라벨 20건으로 동일 표본 비교</h3>
+<table class="numeric"><tr><th>구분</th><th>경보</th><th>정탐</th><th>오탐</th><th>미탐</th><th>정밀도</th><th>재현율</th></tr>
+<tr><td>기본 규칙</td><td>18</td><td>11</td><td>7</td><td>2</td><td>61.1%</td><td>84.6%</td></tr>
+<tr><td><b>승인 대조</b></td><td><b>13</b></td><td>11</td><td><strong>2</strong></td><td>2</td><td><strong>84.6%</strong></td><td>84.6%</td></tr></table>
+<div class="foot">정밀도는 정탐 ÷ 전체 경보, 재현율은 정탐 ÷ 전체 양성 사례다. 규칙과 발생 이벤트 ID의 쌍으로 집계했다. 정답은 탐지에 사용하지 않았다. 운영 환경의 성능을 추정하기에는 표본이 작고 시나리오가 제한적이다.</div>
+<div class="two note"><div class="panel"><b>오탐 2건이 남은 이유</b>비밀번호를 변경한 사용자의 재시도와 공용 NAT를 쓴 지사 직원들의 설정 오류를 분리하지 못했다. 기기 및 변경 이력이 추가로 필요하다.</div><div class="panel warm"><b>미탐 2건이 남은 이유</b>E0857은 발생 전 네 번만 실패했고 E0977은 초기화 31분 뒤 접속했다. 두 이벤트 모두 설정한 범위를 벗어났다.</div></div>
+<h3>03 &nbsp; | &nbsp; 임계값을 바꾸기 전에 SQL로 영향 확인</h3>
+<pre><b>SELECT</b> user, reset_id, vpn_id, gap_seconds <b>FROM</b> pairs
+<b>WHERE</b> recency = 1 AND gap_seconds &gt; 1800 AND gap_seconds &lt;= 2400</pre>
+<p class="foot">네 번째 질의의 핵심 조건이다. 가장 최근 초기화와 연결한 결과 yu.hong의 E0934 → E0977 한 건이 추가됐다. 차이는 1,860초다. 별도 검증 기간의 오탐량과 교대 인력 부담을 확인한 다음 기준 변경을 결정한다.</p>
+<footer><span>근거 &nbsp; output/metrics.json &nbsp; · &nbsp; data/labels.jsonl &nbsp; · &nbsp; shiftlog/queries.sql ④</span><span>03 &nbsp; / &nbsp; 06</span></footer></section>
+<section class="socops">
+<div class="top"><div class="brand">Shiftlog</div>03 &nbsp; / &nbsp; REAL-WORLD SOC OPERATIONS</div>
+<div class="en">WAF TRIAGE &nbsp; / &nbsp; MITRE ATT&amp;CK &nbsp; / &nbsp; SIGMA &middot; SPL &middot; KQL &nbsp; / &nbsp; SOP</div>
+<h2>현장 1차 관제 기준의 웹 공격 분석과 SOP</h2>
+<p class="lead">실무 관제에서는 단순 차단 로그(403/404)와 실제 침해 의심(200 OK 응답 이상치·연쇄 호출)을 구분하고, 상용 SIEM 쿼리와 표준 운영 절차(SOP)에 따라 오차단 없이 에스컬레이션해야 한다.</p>
+<h3>01 &nbsp; | &nbsp; WAF · 웹 액세스 로그 정·오탐 트리아지 (XFF 실 IP · 이중 URL 디코딩)</h3>
+<table class="compact"><tr><th>실 출발지 IP (디팽)</th><th>탐지 유형 · MITRE</th><th>상태 · 응답 크기</th><th>1차 판정 및 근거</th></tr>
+<tr><td class="mono">10[.]21[.]5[.]31</td><td>도움말 검색 (W01)</td><td>200 · 1,510 B (1.0x)</td><td><b>오탐 후보</b> · <code>/help/search</code> 일반 검색어</td></tr>
+<tr><td class="mono">198[.]51[.]100[.]77</td><td>sqlmap · Nikto (W01/W04)</td><td>403 / 404 · 312 B</td><td><b>차단·실패</b> · WAF 차단, 후속 200 없음</td></tr>
+<tr><td class="mono"><b>203[.]0[.]113[.]94</b></td><td>우회 SQLi (W01 · T1190)</td><td><strong>200 · 28,450 B (19.6x)</strong></td><td><span class="tag p1">P1</span> 초기 403 후 <code>UNION/**/SELECT</code> 우회</td></tr>
+<tr><td class="mono"><b>203[.]0[.]113[.]94</b></td><td>LFI → 웹쉘 (W02/W03 · T1505.003)</td><td><strong>200 · 2,184 B / 148 B</strong></td><td><span class="tag p1">P1</span> <code>/uploads/img_thumb.jsp?cmd=id</code> 연쇄</td></tr></table>
+<h3>02 &nbsp; | &nbsp; Detection-as-Code · MITRE ATT&amp;CK 및 상용 SIEM 매핑</h3>
+<table class="compact"><tr><th>규칙</th><th>MITRE 기법</th><th>Sigma YAML · 상용 SIEM 대응</th><th>1차 대응 SLA</th></tr>
+<tr><td><b>R01 · R02</b></td><td>T1110.001 · T1110.003</td><td><code>r01/r02_*.yml</code> · Splunk SPL / Elastic KQL</td><td>P1 15분 · P2 30분</td></tr>
+<tr><td><b>R03 · R04</b></td><td>T1098.003 · T1556 · T1133</td><td><code>r03/r04_*.yml</code> · 승인 6조건 대조 · EQL 시퀀스</td><td>P2 30분 · P1 15분</td></tr>
+<tr><td><b>W01 · W03</b></td><td>T1190 · T1505.003 · T1059</td><td><code>w01/w02_*.yml</code> · 이중 디코딩 · 응답 바이트 기준선</td><td>P1 15분 · 즉시 CERT</td></tr></table>
+<div class="two note"><div class="panel"><b>오차단 방지 · 차단 전 필수 확인 3원칙</b>① 공용 NAT·지사 출구·협력사 고정 IP 대조 ② 원문 로그·세션 ID·파일 해시 선(先)보존 ③ 업무 영향 검토 및 책임자 승인 후 차단·격리 요청.</div><div class="panel blue"><b>교대 표준 루틴 &amp; 디팽 IoC 전파</b>교대 시작 15분(인수인계 서명·승인 대장 확인) → 근무 중 15분 P1 트리아지 → 교대 종료 15분(<code>203[.]0[.]113[.]87</code> 디팽 IoC 및 재보고 시각 인계).</div></div>
+<div class="panel dark note"><b>실무 긴급 전파 초안 자동 생성 (shiftlog/soc_ops.py)</b>IAM/VPN P1 사건과 WAF 연쇄 침해 의심 사건의 IoC를 자동 추출·디팽하고, 확인된 사실·가설·미확인 범위·재보고 시각을 포함한 Slack/티켓용 전파 초안을 생성한다.</div>
+<footer><span>근거 &nbsp; adapters/waf_log.py &nbsp; · &nbsp; rules/ &nbsp; · &nbsp; playbooks/SOC_PLAYBOOK.md</span><span>04 &nbsp; / &nbsp; 06</span></footer></section>
+<section class="pqc">
+<div class="top"><div class="brand">Shiftlog</div>04 &nbsp; / &nbsp; POST-QUANTUM MIGRATION</div>
+<div class="en">NODE.JS CRYPTO &nbsp; → &nbsp; PYTHON CRYPTOGRAPHY</div>
+<h2>원본을 보존하면서 서명 방식을 바꿨다</h2>
+<p class="lead">기존 서비스에서 발행한 RSA-PSS 보고서를 새 시스템으로 옮길 때 어떤 근거를 남겨야 할까. 원래 서명을 먼저 검증하고, 이관 서비스가 원문과 이관 증빙에 각각 ML-DSA-65로 서명했다.</p>
+<div class="flow"><div><b>구형 발행기</b>Node.js · RSA-PSS</div>→<div><b>기존 증거 검증</b>원문 + 기존 공개 키</div>→<div><b>신규 서명</b>Python · ML-DSA</div>→<div><b>이관 증빙 감사</b>해시 + 키 지문 대조</div></div>
+<div class="panel blue note"><b>서명 주체와 책임의 경계</b>원 작성자의 RSA 서명은 그대로 보존한다. 새 서명은 이관 서비스가 기존 서명을 확인했다는 증빙이다. 기존 검증에 실패하면 신규 결과를 쓰기 전에 중단한다.</div>
+<h3>01 &nbsp; | &nbsp; 신규 보고서 발행 정책 비교</h3>
+<table class="numeric"><tr><th>수신자가 고정한 정책</th><th>서명값 합계</th><th>JSON 파일</th><th>서명 ms</th><th>검증 ms</th></tr>
+<tbody id="bench"></tbody></table>
+<p class="foot" id="env"></p>
+<h3>02 &nbsp; | &nbsp; 가정한 4,096바이트 저장 열과 실제 파일 크기</h3>
+<div class="ratio"><label>기존 RSA</label><div class="line"><i style="width:13.55%"></i></div><b>706 B</b></div>
+<div class="ratio"><label>이중 서명</label><div class="line"><i style="width:100%;background:#dc7543"></i></div><b>5,210 B</b></div>
+<div class="ratio"><label>ML-DSA</label><div class="line"><i style="width:87.96%;background:#109f93"></i></div><b>4,583 B</b></div>
+<p class="foot">이중 서명 JSON은 1,114바이트, ML-DSA 전용 JSON은 487바이트 초과한다. 실제 배포 전에 저장 열과 메시지 큐의 제한을 확인하고 전체 경로에서 잘림 여부를 시험해야 한다.</p>
+<div class="two note"><div class="panel"><b>배포 순서와 실패 처리</b>검증기를 먼저 배포한다. 이중 정책에서 서명 하나라도 실패하면 거부한다. 배포 장애는 발행을 멈추고 승인된 검증기와 설정을 함께 복구한다.</div><div class="panel"><b>신뢰 범위</b>실습 키는 일회용이다. 운영 전에는 공개 키의 독립 배포와 키 교체·폐기 절차가 필요하다. 서명 후에도 보고서 본문은 평문이다.</div></div>
+<p class="foot">ML-DSA 근거 &nbsp; <a href="https://csrc.nist.gov/pubs/fips/204/final">NIST FIPS 204</a> &nbsp;·&nbsp; 이중 서명 JSON은 이 실습에서 설계한 응용 형식이다.</p>
+<footer><span>근거 &nbsp; migration/bridge/ &nbsp; · &nbsp; output/bridge/new/receipt.json &nbsp; · &nbsp; output/signatures/</span><span>05 &nbsp; / &nbsp; 06</span></footer></section>
+<section>
+<div class="top"><div class="brand">Shiftlog</div>05 &nbsp; / &nbsp; REPRODUCTION &amp; LIMITATIONS</div>
+<div class="en">VERIFICATION &nbsp; / &nbsp; REPLAY</div>
+<h2>판단과 결과를 다시 확인하는 방법</h2>
+<p class="lead">브라우저에서 사건을 추적하고, 동일한 원본으로 SQL 결과와 탐지 규칙을 재현할 수 있다. 보고서와 서명 파일, 이관 증빙은 검증용 공개 키와 함께 제공한다.</p>
+<h3>01 &nbsp; | &nbsp; 설치 없이 확인하는 90초 데모</h3>
+<div class="step"><span class="key">01</span><p><b>Shiftlog.html을 연다.</b> 선택된 R04-E1170에서 min.choi를 눌러 기록 5건을 확인한다. 대시보드로 돌아와 연관 경보 R03-E1176의 승인 작업자와 실제 작업자를 비교한다.</p></div>
+<div class="step"><span class="key">02</span><p><b>판단을 기록한다.</b> 상위 보고를 선택하고 근거, 담당자, 다음 조치를 입력한다. 저장 후 인수인계 화면에서 보고서를 내려받는다. 직접 작성한 보고서는 서명 전 상태다.</p></div>
+<div class="step"><span class="key">03</span><p><b>규칙 평가 · SQL 노트 · 실무 운영(SOP)을 연다.</b> 승인 대조 정밀도 변화, WAF 200 OK 우회 연쇄 판정, Sigma/SPL/KQL 쿼리, 디팽 IoC 및 6문항 면접 실습과 서명 검증 결과를 확인한다.</p></div>
+<h3>02 &nbsp; | &nbsp; 자동 검증 기록</h3>
+<table class="compact"><tr><th>검증 항목</th><th>범위</th><th>결과</th></tr>
+<tr><td>상관분석·통합·SOC 운영</td><td>시간 경계, 승인 불일치, SQL, Sigma·MITRE·IoC 디팽</td><td><b>26 / 26</b></td></tr>
+<tr><td>Windows XML · WAF 로그</td><td>4624/4625 정규화, 이중 디코딩, XFF 실 IP, 웹쉘 연쇄</td><td><b>9 / 9</b></td></tr>
+<tr><td>서명 정책·이관</td><td>변조, 누락, 잘못된 키, 기존 호환, 증빙 연결</td><td><b>14 / 14</b></td></tr>
+<tr><td>별도 구현 검증</td><td>OpenSSL 3.5.9 CLI로 서명 구성값 교차 확인</td><td><b>4 / 4</b></td></tr>
+<tr><td>브라우저</td><td>Chrome 8개 화면, 4개 너비, 파일 저장과 재로딩</td><td><b>통과</b></td></tr></table>
+<div class="panel dark note"><b>소스 폴더에서 확인</b><span class="mono">python -m pip install -r migration/requirements.txt<br>python check.py</span><p style="color:#dce6fa;font-size:12.5px;margin-top:5px">Python 3.10과 Node.js가 있는 환경을 사용했다. 선택 검증과 전체 실행 기록은 README.md와 output/checks.txt에 있다.</p></div>
+<h3>03 &nbsp; | &nbsp; 적용 범위와 참고 자료</h3>
+<p style="font-size:14px">오프라인 모의 교대 실습이다. 실제 고객망 수집·차단과 상용 SIEM 연동은 범위에서 제외했다. 운영 전에는 별도 기간 평가, 승인 데이터의 신뢰성, 접근 통제와 키 관리 검토가 필요하다.</p>
+<p class="ref note">직무 범위 &nbsp; <a href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=OEW&amp;infoTypeGroup=tb_workinfoopen&amp;wantedAuthNo=188337">고용24 · SK쉴더스</a> <a href="https://www.work24.go.kr/wk/a/b/1500/empDetailAuthView.do?infoTypeCd=CIN&amp;infoTypeGroup=tb_workinfogubun&amp;wantedAuthNo=2612100000779">고용24 · 한시큐리티</a> <a href="https://cloudimg.ccs.ahnlab.com/img_upload/product/2508141528067378.pdf">안랩 관제 사례</a><br>기술 근거 &nbsp; <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61r3</a> <a href="https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625">Microsoft Windows 감사 이벤트</a> <a href="https://cryptography.io/en/latest/hazmat/primitives/asymmetric/mldsa/">PyCA ML-DSA</a></p>
+<footer><span>SHIFTLOG &nbsp; / &nbsp; SECURITY OPERATIONS PORTFOLIO</span><span>06 &nbsp; / &nbsp; 06</span></footer></section>
+<nav><label>표지 이름 &nbsp;<input maxlength="22" id="author" placeholder="선택 입력"></label> <button onclick="window.print()">인쇄 · PDF 저장</button><p class="foot">이름은 파일에 저장되지 않습니다. 인쇄 설정에서 A4, 배경 그래픽 켜기, 머리글 및 바닥글 끄기를 선택하세요.</p></nav>
+<script src="measurements.js"></script>
+<script>
+const names=['RSA-PSS 3072','RSA + ML-DSA 모두 필수','ML-DSA-65 전용'];
+document.body.prepend(document.querySelector('nav'));
+document.getElementById('author').oninput=e=>document.getElementById('candidate').textContent='보안관제 포트폴리오'+(e.target.value.trim()?'   /   '+e.target.value.trim():'');
+document.getElementById('bench').innerHTML=benchmark.results.map((r,i)=>'<tr><td><b>'+names[i]+'</b></td><td>'+r.signature_bytes.toLocaleString('en-US')+' B</td><td>'+r.envelope_bytes.toLocaleString('en-US')+' B</td><td>'+r.sign_ms.toFixed(4)+'</td><td>'+r.verify_ms.toFixed(4)+'</td></tr>').join('');
+document.getElementById('env').textContent='동일 원문 '+benchmark.report_bytes.toLocaleString('en-US')+'바이트 · 로컬 CPU · cryptography '+benchmark.cryptography+' · '+benchmark.openssl.split(' ').slice(0,2).join(' ')+' · 정책별 '+benchmark.rounds+'회 중앙값. 직렬화와 지문 처리를 포함하고 키 생성 및 파일 입출력을 제외했다. 실행 환경에 따라 달라진다.';
+</script></body></html>

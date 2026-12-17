@@ -1,0 +1,20 @@
+{"rule": "R01", "trigger": "E0109", "positive": false, "reason": "비밀번호 변경 후 이전 암호로 재시도했다. 본인과 등록 기기를 확인했다."}
+{"rule": "R03", "trigger": "E0202", "positive": false, "reason": "배포 작업에 필요한 역할로 변경 대장 CHG-1811과 일치한다."}
+{"rule": "R02", "trigger": "E0286", "positive": true, "reason": "계정 소유자 여섯 명 모두 시도하지 않은 비인가 인증 요청으로 확인됐다."}
+{"rule": "R01", "trigger": "E0464", "positive": true, "reason": "운영팀이 배치 실행을 부인했고 해당 단말의 무단 접속을 확인했다."}
+{"rule": "R04", "trigger": "E0589", "positive": false, "reason": "CHG-1812로 사전 승인한 휴대전화 교체 후 본인이 접속했다."}
+{"rule": "R03", "trigger": "E0629", "positive": true, "reason": "재무팀에서 요청하지 않은 권한 부여로 확인됐다."}
+{"rule": "R01", "trigger": "E0653", "positive": true, "reason": "계정 소유자가 접속을 부인했고 VPN 세션 조사에서 무단 사용을 확인했다."}
+{"rule": "R04", "trigger": "E0670", "positive": true, "reason": "본인이 요청하지 않은 인증 수단 초기화와 VPN 접속을 사후 확인했다."}
+{"rule": "R03", "trigger": "E0716", "positive": false, "reason": "백업 담당자 교대 작업이다. CHG-1813에서 작업 범위를 확인했다."}
+{"rule": "R02", "trigger": "E0798", "positive": false, "reason": "지사 공용 NAT 주소다. VPN 설정 변경 직후 여섯 사용자의 인증이 실패했다."}
+{"rule": "R01", "trigger": "E0857", "positive": true, "reason": "소유자가 신고한 무단 접속이다. 성공 전 실패가 네 건이라 횟수 기준에 못 미친다."}
+{"rule": "R04", "trigger": "E0881", "positive": false, "reason": "CHG-1814에 따라 인증 앱을 재등록했다. 사용자 본인이 접속을 확인했다."}
+{"rule": "R03", "trigger": "E0913", "positive": false, "reason": "변경 대장 CHG-1815에 따라 배포 담당자의 역할을 추가했다."}
+{"rule": "R01", "trigger": "E0950", "positive": true, "reason": "단말 조사에서 해당 계정의 비인가 파일 서버 접속을 확인했다."}
+{"rule": "R04", "trigger": "E0977", "positive": true, "reason": "무단 접속으로 확인됐다. 초기화와 VPN 접속 간격이 31분으로 상관분석 범위를 벗어난다."}
+{"rule": "R03", "trigger": "E1011", "positive": true, "reason": "CHG-1816의 승인 시각이 지났다. 담당자가 연장 요청이나 승인이 없었음을 확인했다."}
+{"rule": "R01", "trigger": "E1072", "positive": true, "reason": "퇴근한 사용자가 접속을 부인했고 등록되지 않은 기기의 세션을 확인했다."}
+{"rule": "R02", "trigger": "E1116", "positive": true, "reason": "미등록 외부 단말의 다계정 인증 시도를 확인했다. 성공 여부는 별도 조사 대상이다."}
+{"rule": "R04", "trigger": "E1170", "positive": true, "reason": "본인이 초기화와 접속을 모두 부인했다. 같은 IP에서 이어진 관리자 역할 변경도 조사했다."}
+{"rule": "R03", "trigger": "E1176", "positive": true, "reason": "CHG-1817의 승인 행위자는 admin.02다. 서비스 계정의 별도 권한 부여는 승인되지 않았다."}

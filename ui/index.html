@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Shiftlog · 보안관제 실습실</title>
+<style>@@style.css@@</style>
+</head>
+<body>
+<aside>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M3 12 18 3l15 9-15 9z" fill="#56e0d0"/><path d="m3 18 15 9 15-9M3 24l15 9 15-9" stroke="#56e0d0" stroke-width="3.4" stroke-linejoin="round"/></svg>Shiftlog</div>
+<nav id="nav" aria-label="실습 메뉴"></nav>
+<div class="sideEnd"><div class="lab"><span class="statusdot"></span>오프라인 실습</div><p>합성 로그 · 로컬 저장<br>외부 시스템 연결 없음</p><button data-act="reset">실습 기록 초기화</button></div>
+</aside>
+<main>
+<header><div><div class="over" id="over"></div><h1 id="title"></h1></div>
+<div class="tools"><div class="date" id="date"></div><button class="primary" id="export" data-act="export">보고서 저장</button></div></header>
+<div id="page"></div>
+</main>
+<dialog id="modal"></dialog><div id="toast" role="status"></div><article id="casePrint"></article>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>@@app.js@@</script>
+</body>
+</html>

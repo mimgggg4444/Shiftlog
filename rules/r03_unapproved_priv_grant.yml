@@ -1,0 +1,26 @@
+title: Unapproved Privileged Role Grant in IAM (R03)
+id: 7a6e8d10-1b2c-4f3a-9d11-202611180003
+status: test
+description: Detects administrative role assignments that do not match all change-approval attributes (target user, actor, host, action, source IP, and valid window).
+author: Shiftlog SOC Portfolio
+date: 2026-11-18
+references:
+    - https://attack.mitre.org/techniques/T1098/003/
+tags:
+    - attack.persistence
+    - attack.privilege_escalation
+    - attack.t1098.003
+logsource:
+    category: iam
+    product: cloud_iam
+detection:
+    selection:
+        source: IAM
+        action: priv_grant
+    filter_approved:
+        change_match: exact_all_fields_within_window
+    condition: selection and not filter_approved
+falsepositives:
+    - Delegated automation service account executing an approved change ticket
+    - Delayed batch execution finishing slightly past the approved window
+level: medium

@@ -1,0 +1,28 @@
+title: Repeated Authentication Failures Followed by Success (R01)
+id: 7a6e8d10-1b2c-4f3a-9d11-202611180001
+status: test
+description: Detects 5 or more failed logins followed by a successful login for the same user, source IP, and host within 10 minutes.
+author: Shiftlog SOC Portfolio
+date: 2026-11-18
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+    - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4625
+tags:
+    - attack.credential_access
+    - attack.t1110.001
+    - attack.initial_access
+    - attack.t1078
+logsource:
+    category: authentication
+    product: windows_vpn
+detection:
+    selection_fail:
+        action: login_fail
+    selection_ok:
+        action: login_ok
+    timeframe: 10m
+    condition: selection_fail | count() by user, ip, host >= 5 followed by selection_ok
+falsepositives:
+    - User retrying old cached password immediately after password rotation
+    - Misconfigured service account or batch job retrying credentials
+level: high

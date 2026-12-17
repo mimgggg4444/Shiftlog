@@ -1,0 +1,348 @@
+{
+  "indicators": [
+    {
+      "ip": "203.0.113.94",
+      "defanged_ip": "203[.]0[.]113[.]94",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P1",
+      "sources": [
+        "WAF"
+      ],
+      "rules": [
+        "W01",
+        "W02",
+        "W03"
+      ],
+      "mitre": [
+        "T1190",
+        "T1505.003"
+      ],
+      "accounts": [],
+      "hosts": [
+        "web-gw-01"
+      ],
+      "event_count": 4,
+      "sample_events": [
+        "WAF-0008",
+        "WAF-0009",
+        "WAF-0010",
+        "WAF-0011"
+      ]
+    },
+    {
+      "ip": "203.0.113.87",
+      "defanged_ip": "203[.]0[.]113[.]87",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R03",
+        "R04"
+      ],
+      "mitre": [
+        "T1098.003",
+        "T1133",
+        "T1556"
+      ],
+      "accounts": [
+        "min.choi"
+      ],
+      "hosts": [
+        "iam-01",
+        "vpn-gw-01"
+      ],
+      "event_count": 2,
+      "sample_events": [
+        "R03-E1176",
+        "R04-E1170"
+      ]
+    },
+    {
+      "ip": "10.40.6.21",
+      "defanged_ip": "10[.]40[.]6[.]21",
+      "scope": "사내 사설망 (RFC 1918)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R01"
+      ],
+      "mitre": [
+        "T1078",
+        "T1110.001"
+      ],
+      "accounts": [
+        "ops.batch"
+      ],
+      "hosts": [
+        "erp-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R01-E0464"
+      ]
+    },
+    {
+      "ip": "10.40.8.13",
+      "defanged_ip": "10[.]40[.]8[.]13",
+      "scope": "사내 사설망 (RFC 1918)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R01"
+      ],
+      "mitre": [
+        "T1078",
+        "T1110.001"
+      ],
+      "accounts": [
+        "ar.kang"
+      ],
+      "hosts": [
+        "fs-02"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R01-E0950"
+      ]
+    },
+    {
+      "ip": "192.0.2.15",
+      "defanged_ip": "192[.]0[.]2[.]15",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R01"
+      ],
+      "mitre": [
+        "T1078",
+        "T1110.001"
+      ],
+      "accounts": [
+        "hj.park"
+      ],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R01-E0109"
+      ]
+    },
+    {
+      "ip": "198.51.100.42",
+      "defanged_ip": "198[.]51[.]100[.]42",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R01"
+      ],
+      "mitre": [
+        "T1078",
+        "T1110.001"
+      ],
+      "accounts": [
+        "jun.lee"
+      ],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R01-E1072"
+      ]
+    },
+    {
+      "ip": "198.51.100.91",
+      "defanged_ip": "198[.]51[.]100[.]91",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R04"
+      ],
+      "mitre": [
+        "T1133",
+        "T1556"
+      ],
+      "accounts": [
+        "su.lim"
+      ],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R04-E0670"
+      ]
+    },
+    {
+      "ip": "203.0.113.44",
+      "defanged_ip": "203[.]0[.]113[.]44",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P1",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R01"
+      ],
+      "mitre": [
+        "T1078",
+        "T1110.001"
+      ],
+      "accounts": [
+        "seo.han"
+      ],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R01-E0653"
+      ]
+    },
+    {
+      "ip": "10.40.7.85",
+      "defanged_ip": "10[.]40[.]7[.]85",
+      "scope": "사내 사설망 (RFC 1918)",
+      "priority": "P2",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R03"
+      ],
+      "mitre": [
+        "T1098.003"
+      ],
+      "accounts": [
+        "si.na",
+        "yuna.kim"
+      ],
+      "hosts": [
+        "iam-01"
+      ],
+      "event_count": 2,
+      "sample_events": [
+        "R03-E1011",
+        "R03-E0629"
+      ]
+    },
+    {
+      "ip": "198.51.100.77",
+      "defanged_ip": "198[.]51[.]100[.]77",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P2",
+      "sources": [
+        "WAF"
+      ],
+      "rules": [
+        "W01",
+        "W04"
+      ],
+      "mitre": [
+        "T1190",
+        "T1595.002"
+      ],
+      "accounts": [],
+      "hosts": [
+        "web-gw-01"
+      ],
+      "event_count": 2,
+      "sample_events": [
+        "WAF-0005",
+        "WAF-0006"
+      ]
+    },
+    {
+      "ip": "192.0.2.72",
+      "defanged_ip": "192[.]0[.]2[.]72",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P2",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R02"
+      ],
+      "mitre": [
+        "T1110.003"
+      ],
+      "accounts": [],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R02-E0798"
+      ]
+    },
+    {
+      "ip": "198.51.100.63",
+      "defanged_ip": "198[.]51[.]100[.]63",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P2",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R02"
+      ],
+      "mitre": [
+        "T1110.003"
+      ],
+      "accounts": [],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R02-E0286"
+      ]
+    },
+    {
+      "ip": "203.0.113.59",
+      "defanged_ip": "203[.]0[.]113[.]59",
+      "scope": "문서·실습용 외부 대역 (RFC 5737)",
+      "priority": "P2",
+      "sources": [
+        "Shiftlog"
+      ],
+      "rules": [
+        "R02"
+      ],
+      "mitre": [
+        "T1110.003"
+      ],
+      "accounts": [],
+      "hosts": [
+        "vpn-gw-01"
+      ],
+      "event_count": 1,
+      "sample_events": [
+        "R02-E1116"
+      ]
+    }
+  ],
+  "p1_count": 8,
+  "escalation_template": "[긴급 · P1 2차 분석 요청] 2026-11-18 18:00 KST | 주간 관제\n- 사건 1 (IAM/VPN): min.choi · 출발지 203[.]0[.]113[.]87 · E1159(MFA 초기화) → E1170(VPN 성공) → E1176(관리자 부여, CHG-1817 작업자 불일치 admin.02≠svc.sync)\n- 사건 2 (WAF/Web): 출발지 203[.]0[.]113[.]94 · WAF-0008(403 차단) → WAF-0009(SQLi 200 OK, 28,450 B) → WAF-0010(LFI 200 OK) → WAF-0011(웹쉘 cmd=id 200 OK)\n- 선조치: 원문 로그·승인서 버전 보존 완료 / 본인 확인 및 서비스 영향 검토 후 승인 거쳐 세션 종료·차단 요청 예정\n- 미확인: 데이터 열람·반출 여부 및 내부 추가 확산 범위 (18:15 KST 중간 재보고 예정)",
+  "pre_block_checks": [
+    "공용 NAT·지사 출구·협력사 고정 IP·헬스체크/정상 스케줄러 여부 자산 대장 대조",
+    "원본 로그, 세션 식별자, 변경 승인서 버전, 웹 응답 바이트 등 포렌식 증적 선(先)보존",
+    "서비스 중단 영향도 검토 및 당직 책임자·시스템 소유자 승인 기록 확보 후 차단·격리 요청"
+  ]
+}

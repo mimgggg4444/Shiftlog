@@ -1,0 +1,29 @@
+title: Suspected SQL Injection Bypass With Abnormal HTTP 200 Response (W01)
+id: 7a6e8d10-1b2c-4f3a-9d11-202611180005
+status: test
+description: Detects SQL injection patterns returning HTTP 200 OK with response body size significantly above normal URI baseline after double URL-decoding.
+author: Shiftlog SOC Portfolio
+date: 2026-11-18
+references:
+    - https://attack.mitre.org/techniques/T1190/
+tags:
+    - attack.initial_access
+    - attack.t1190
+logsource:
+    category: webserver
+    product: nginx_waf
+detection:
+    selection:
+        status: 200
+        decoded_uri|contains:
+            - 'UNION'
+            - 'SELECT'
+            - 'INFORMATION_SCHEMA'
+    filter_benign_search:
+        path:
+            - '/help/search'
+            - '/docs/search'
+    condition: selection and not filter_benign_search
+falsepositives:
+    - Documentation or knowledge-base search queries containing SQL keywords
+level: high

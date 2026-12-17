@@ -1,0 +1,101 @@
+$ python -m unittest discover -s tests -v
+test_invalid_change_rejected (test_engine.EngineTests) ... ok
+test_invalid_event_rejected (test_engine.EngineTests) ... ok
+test_offsets_and_input_order_for_equal_instants (test_engine.EngineTests) ... ok
+test_pure_repeatable_analysis (test_engine.EngineTests) ... ok
+test_r01_expiry_and_success_reset (test_engine.EngineTests) ... ok
+test_r01_inclusive_window_and_output_schema (test_engine.EngineTests) ... ok
+test_r01_requires_same_user_host_ip (test_engine.EngineTests) ... ok
+test_r02_cooldown_per_ip (test_engine.EngineTests) ... ok
+test_r02_counts_distinct_users_and_retains_evidence (test_engine.EngineTests) ... ok
+test_r03_baseline_ticket_and_tuned_suppression (test_engine.EngineTests) ... ok
+test_r03_partial_match_does_not_suppress (test_engine.EngineTests) ... ok
+test_r04_latest_reset_and_multiple_successes (test_engine.EngineTests) ... ok
+test_r04_negative_controls (test_engine.EngineTests) ... ok
+test_r04_uses_reset_for_change_match (test_engine.EngineTests) ... ok
+test_golden_scores (test_pipeline.Integration) ... ok
+test_queries (test_pipeline.Integration) ... ok
+test_reject_bad_input (test_pipeline.Integration) ... ok
+test_reject_missing_or_duplicate_labels (test_pipeline.Integration) ... ok
+test_signed_example_is_bound_to_report (test_pipeline.Integration) ... ok
+test_strict_matching (test_pipeline.Integration) ... ok
+test_unknown_field_stripped_and_zone_normalized (test_pipeline.Integration) ... ok
+test_windows_evidence (test_pipeline.Integration) ... ok
+test_defang_and_scope_classification (test_soc_ops.SocOpsTests) ... ok
+test_ioc_extraction_combines_shiftlog_and_waf_without_fp (test_soc_ops.SocOpsTests) ... ok
+test_playbook_document_exists (test_soc_ops.SocOpsTests) ... ok
+test_sigma_rules_valid_and_mapped_to_mitre_and_siem (test_soc_ops.SocOpsTests) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.122s
+
+OK
+
+$ python -m unittest discover -s adapters -v
+test_cli_outputs_utf8_json (test_waf_log.WafLogTests) ... ok
+test_double_decode_and_xff_extraction (test_waf_log.WafLogTests) ... ok
+test_reject_malformed_or_oversize (test_waf_log.WafLogTests) ... ok
+test_triage_distinguishes_fp_blocked_and_p1_chain (test_waf_log.WafLogTests) ... ok
+test_cli_utf8_jsonl (test_windows_xml.WindowsXmlTests) ... ok
+test_fixture_through_engine (test_windows_xml.WindowsXmlTests) ... ok
+test_reject_invalid_or_mixed_batch (test_windows_xml.WindowsXmlTests) ... ok
+test_reject_unsafe_or_oversize (test_windows_xml.WindowsXmlTests) ... ok
+test_single_event_uses_data_names (test_windows_xml.WindowsXmlTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.160s
+
+OK
+
+$ python -m unittest discover -s migration -v
+test_all_policies_require_only_their_own_keys (test_migration.MigrationTests) ... ok
+test_every_cross_policy_combination_fails (test_migration.MigrationTests) ... ok
+test_export_and_verify_in_separate_process (test_migration.MigrationTests) ... ok
+test_missing_signature_rejected (test_migration.MigrationTests) ... ok
+test_old_and_new_verify_legacy_bytes (test_migration.MigrationTests) ... ok
+test_one_damaged_signature_is_enough (test_migration.MigrationTests) ... ok
+test_relabeling_and_reusing_a_component_fails (test_migration.MigrationTests) ... ok
+test_report_bytes_change (test_migration.MigrationTests) ... ok
+test_unknown_algorithm_and_bad_encoding (test_migration.MigrationTests) ... ok
+test_unknown_policy_and_invalid_json_are_rejected (test_migration.MigrationTests) ... ok
+test_wrong_and_missing_keys (test_migration.MigrationTests) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.553s
+
+OK
+
+$ python -m unittest discover -s migration/bridge -v
+test_invalid_source_creates_nothing (test_bridge.BridgeTests) ... ok
+test_receipt_and_trust_bound_to_one_run (test_bridge.BridgeTests) ... ok
+test_roundtrip_preserves_inputs (test_bridge.BridgeTests) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.174s
+
+OK
+
+$ python migration/verify.py output/handover.md output/signatures/legacy.json output/signatures/trust --policy legacy
+PASS legacy sha256=f0e1c5e40153a182bbf51d26d5d1e9fd850446f51d9691e4b66365d6923f07ba
+
+$ python migration/verify.py output/handover.md output/signatures/dual.json output/signatures/trust --policy dual
+PASS dual sha256=f0e1c5e40153a182bbf51d26d5d1e9fd850446f51d9691e4b66365d6923f07ba
+
+$ python migration/verify.py output/handover.md output/signatures/pqc.json output/signatures/trust --policy pqc
+PASS pqc sha256=f0e1c5e40153a182bbf51d26d5d1e9fd850446f51d9691e4b66365d6923f07ba
+
+$ python migration/verify.py output/handover.md output/signatures/legacy.sig output/signatures/trust --policy legacy --raw-legacy
+PASS legacy sha256=f0e1c5e40153a182bbf51d26d5d1e9fd850446f51d9691e4b66365d6923f07ba
+
+$ python migration/bridge/migrate.py output/handover.md output/bridge/old/legacy.sig output/bridge/old/rsa.pem output/bridge/new --audit output/bridge/new/trust
+PASS audit
+
+$ python migration/interop.py output/handover.md output/signatures output/signatures/trust --openssl <local executable>
+OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)
+PASS legacy RSA-PSS-3072-SHA256
+PASS dual RSA-PSS-3072-SHA256
+PASS dual ML-DSA-65
+PASS pqc ML-DSA-65
+
+$ python tools/ui_check.py
+PASS Chrome 158.0.8127.109 8 views / 4 widths / local workflow / 0 external requests

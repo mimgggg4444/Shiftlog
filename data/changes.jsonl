@@ -1,0 +1,7 @@
+{"ticket": "CHG-1811", "start": "2026-11-18T09:20:00+09:00", "end": "2026-11-18T09:45:00+09:00", "user": "dev.oh", "actor": "admin.01", "host": "iam-01", "ip": "10.21.9.11", "action": "priv_grant"}
+{"ticket": "CHG-1812", "start": "2026-11-18T10:15:00+09:00", "end": "2026-11-18T10:25:00+09:00", "user": "da.ko", "actor": "da.ko", "host": "iam-01", "ip": "192.0.2.54", "action": "mfa_reset"}
+{"ticket": "CHG-1813", "start": "2026-11-18T11:50:00+09:00", "end": "2026-11-18T12:10:00+09:00", "user": "jae.bae", "actor": "admin.02", "host": "iam-01", "ip": "10.21.9.12", "action": "priv_grant"}
+{"ticket": "CHG-1814", "start": "2026-11-18T13:30:00+09:00", "end": "2026-11-18T14:00:00+09:00", "user": "ye.jo", "actor": "ye.jo", "host": "iam-01", "ip": "192.0.2.55", "action": "mfa_reset"}
+{"ticket": "CHG-1815", "start": "2026-11-18T14:00:00+09:00", "end": "2026-11-18T14:30:00+09:00", "user": "ha.ryu", "actor": "admin.01", "host": "iam-01", "ip": "10.21.9.11", "action": "priv_grant"}
+{"ticket": "CHG-1816", "start": "2026-11-18T15:00:00+09:00", "end": "2026-11-18T15:30:00+09:00", "user": "si.na", "actor": "ops.temp", "host": "iam-01", "ip": "10.40.7.85", "action": "priv_grant"}
+{"ticket": "CHG-1817", "start": "2026-11-18T17:40:00+09:00", "end": "2026-11-18T17:55:00+09:00", "user": "min.choi", "actor": "admin.02", "host": "iam-01", "ip": "203.0.113.87", "action": "priv_grant"}

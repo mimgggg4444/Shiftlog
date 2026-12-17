@@ -1,0 +1,16 @@
+{
+  "attested_by": "migration-service",
+  "format": "shiftlog/migration/v1",
+  "legacy": {
+    "algorithm": "RSA-PSS-3072-SHA256",
+    "signature_sha256": "a77680f60dc9c3eba0c9b908b5d2dc56734119d006d083a911b330fda67f72f0",
+    "spki_sha256": "039f7df56a319ae2011a70e4069648d58dd2f5cbf465a4382c70ff30cb62d165"
+  },
+  "new": {
+    "algorithm": "ML-DSA-65",
+    "envelope_sha256": "7c84e1362ebb4510a4aa73eac6bd577768217bd0a659ffcf250daa879b5447fb",
+    "spki_sha256": "5fdd71dd64ff23351ff452c6c02c8ddbed4ad8c20f63e1475c5254e82b914b18"
+  },
+  "report_sha256": "f0e1c5e40153a182bbf51d26d5d1e9fd850446f51d9691e4b66365d6923f07ba",
+  "scope": "verified-legacy-signature-and-reattested-report"
+}

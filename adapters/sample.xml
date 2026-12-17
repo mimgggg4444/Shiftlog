@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Events>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-11-18T01:00:32.178529400Z"/>
+      <EventRecordID>4101</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>FS-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">-</Data>
+      <Data Name="TargetUserName">eun.song</Data>
+      <Data Name="TargetDomainName">LAB</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">192.0.2.77</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-11-18T01:01:32.178529400Z"/>
+      <EventRecordID>4102</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>FS-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">-</Data>
+      <Data Name="TargetUserName">eun.song</Data>
+      <Data Name="TargetDomainName">LAB</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">192.0.2.77</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-11-18T01:02:32.178529400Z"/>
+      <EventRecordID>4103</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>FS-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">-</Data>
+      <Data Name="TargetUserName">eun.song</Data>
+      <Data Name="TargetDomainName">LAB</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">192.0.2.77</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-11-18T01:03:32.178529400Z"/>
+      <EventRecordID>4104</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>FS-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">-</Data>
+      <Data Name="TargetUserName">eun.song</Data>
+      <Data Name="TargetDomainName">LAB</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">192.0.2.77</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4625</EventID>
+      <TimeCreated SystemTime="2026-11-18T01:04:32.178529400Z"/>
+      <EventRecordID>4105</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>FS-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">-</Data>
+      <Data Name="TargetUserName">eun.song</Data>
+      <Data Name="TargetDomainName">LAB</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">192.0.2.77</Data>
+    </EventData>
+  </Event>
+  <Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
+    <System>
+      <Provider Name="Microsoft-Windows-Security-Auditing"/>
+      <EventID>4624</EventID>
+      <TimeCreated SystemTime="2026-11-18T01:05:32.178529400Z"/>
+      <EventRecordID>4106</EventRecordID>
+      <Channel>Security</Channel>
+      <Computer>FS-01</Computer>
+    </System>
+    <EventData>
+      <Data Name="SubjectUserName">-</Data>
+      <Data Name="TargetUserName">eun.song</Data>
+      <Data Name="TargetDomainName">LAB</Data>
+      <Data Name="LogonType">3</Data>
+      <Data Name="IpAddress">::ffff:192.0.2.77</Data>
+    </EventData>
+  </Event>
+</Events>

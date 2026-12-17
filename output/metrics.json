@@ -1,0 +1,21 @@
+{
+  "before": {
+    "tp": 11,
+    "fp": 7,
+    "fn": 2,
+    "precision": 61.1,
+    "recall": 84.6
+  },
+  "after": {
+    "tp": 11,
+    "fp": 2,
+    "fn": 2,
+    "precision": 84.6,
+    "recall": 84.6
+  },
+  "sources": {
+    "IAM": 483,
+    "VPN": 102,
+    "Windows": 615
+  }
+}
